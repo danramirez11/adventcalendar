@@ -1,0 +1,148 @@
+.cards-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 36px;
+    background-color: var(--beige);
+    background-image:
+        linear-gradient(rgba(255, 251, 247, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 251, 247, 0.18) 1px, transparent 1px),
+        linear-gradient(rgba(125, 10, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 10, 0, 0.08) 1px, transparent 1px);
+    background-size: 34px 34px, 34px 34px, 17px 17px, 17px 17px;
+}
+
+.cards-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.cards-header h1 {
+    margin: 0;
+    color: var(--red);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.cards-header p {
+    margin: -16px 0 0;
+    color: var(--green);
+    font-family: "Homemade Apple", cursive;
+    font-size: 1rem;
+}
+
+.cards-game {
+    width: min(100%, 500px);
+    padding: 14px;
+    border: 1px solid rgba(125, 10, 0, 0.2);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 10px 28px rgba(125, 10, 0, 0.12);
+}
+
+.cards-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.cards-message {
+    margin: 0;
+    color: var(--darkgreen);
+    font-size: 0.85rem;
+}
+
+.cards-restart {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: var(--white);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cards-restart:hover {
+    background: var(--darkgreen);
+}
+
+.cards-restart:focus-visible,
+.cards-card:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.cards-card {
+    display: grid;
+    aspect-ratio: 1;
+    min-width: 0;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    border: 3px solid var(--green);
+    border-radius: 10px;
+    background: var(--darkgreen);
+    color: var(--white);
+    font: inherit;
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.cards-card:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.cards-card--revealed {
+    border-color: var(--beige);
+    background: var(--white);
+}
+
+.cards-card--matched {
+    border-color: var(--green);
+    cursor: default;
+}
+
+.cards-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 360px) {
+    .cards-page {
+        padding-inline: 10px;
+    }
+
+    .cards-game {
+        padding: 10px;
+    }
+
+    .cards-grid {
+        gap: 6px;
+    }
+
+    .cards-message {
+        font-size: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cards-card {
+        transition: none;
+    }
+}
